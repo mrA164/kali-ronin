@@ -1,5 +1,8 @@
-// kali-ronin: niri config (minimal stage 2 baseline).
-// Copy to ~/.config/niri/config.kdl. The shell is started from here.
+// kali-ronin: niri config.
+// Copy to ~/.config/niri/config.kdl. Colors come from the generated colors.kdl
+// (scripts/render-theme.py), so this file does not change with the wallpaper.
+
+include "colors.kdl"
 
 input {
     keyboard {

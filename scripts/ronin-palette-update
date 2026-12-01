@@ -22,3 +22,9 @@ python3 "$repo/scripts/palette.py" "$wall" --out "$tmp"
 mv -f "$tmp" "$out"
 trap - EXIT
 echo "palette: $out (from $wall)"
+
+# Terminal and compositor configs follow the palette. A render failure is
+# reported but does not undo the palette update.
+if ! python3 "$repo/scripts/render-theme.py" --palette "$out"; then
+  echo "ronin-palette-update: render failed (palette kept)" >&2
+fi

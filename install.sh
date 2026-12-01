@@ -209,6 +209,37 @@ install_configs() {
   if [ "$MODE" = install ] && have python3; then
     python3 "$REPO/scripts/render-theme.py" >/dev/null 2>&1 || warn "no palette yet, colors will be set after the first wallpaper"
   fi
+  # Starship and zsh read these from ~/.config; the generator writes them there.
+}
+
+install_zshrc() {
+  # Source config/zsh/ronin.zsh from ~/.zshrc, between markers so a re-run
+  # replaces the block instead of adding a second copy.
+  local rc="$HOME/.zshrc" begin="# >>> kali-ronin >>>" end="# <<< kali-ronin <<<"
+  local snippet="$REPO/config/zsh/ronin.zsh"
+  log "zsh: $rc"
+  if [ "$MODE" = check ]; then
+    if [ -e "$rc" ] && grep -qF "$begin" "$rc"; then echo "  zsh block present"; else echo "  would add zsh block to $rc"; fi
+    return
+  fi
+  touch "$rc"
+  backup_file "$rc"
+  local tmp
+  tmp=$(mktemp)
+  # Drop an old block, keep everything else.
+  awk -v b="$begin" -v e="$end" '
+    $0 == b {skip=1; next}
+    $0 == e {skip=0; next}
+    !skip {print}
+  ' "$rc" > "$tmp"
+  {
+    cat "$tmp"
+    echo "$begin"
+    echo "[ -r \"$snippet\" ] && source \"$snippet\""
+    echo "$end"
+  } > "$rc.new"
+  mv -f "$rc.new" "$rc"
+  rm -f "$tmp"
 }
 
 install_scripts() {
@@ -236,6 +267,7 @@ main() {
   if [ "$MODE" = check ]; then
     ensure_cargo_tool matugen matugen "$MATUGEN_VERSION"
     install_niri
+    install_zshrc
     echo "check complete: nothing was changed"
     return
   fi
@@ -243,6 +275,7 @@ main() {
   install_niri
   install_scripts
   install_configs
+  install_zshrc
   install_units
   log "done. Backups (if any): $BACKUP"
   log "Log out and choose 'Niri' in the login screen, or run: niri-session"

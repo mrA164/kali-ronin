@@ -36,3 +36,5 @@ libpango1.0-dev
 libcairo2-dev
 libglib2.0-dev
 libpam0g-dev
+zsh-autosuggestions
+zsh-syntax-highlighting

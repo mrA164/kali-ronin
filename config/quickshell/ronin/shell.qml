@@ -10,6 +10,9 @@ import Quickshell.Wayland
 import "modules"
 
 ShellRoot {
+    // Keeps Theme in sync with the generated palette.
+    PaletteFile { }
+
     Variants {
         model: Quickshell.screens
 

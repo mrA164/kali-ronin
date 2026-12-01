@@ -1,15 +1,29 @@
 pragma Singleton
 import QtQuick
 
-// Colors and sizes for the whole shell. Values are placeholders until the
-// generated palette (scripts/palette.py) is wired in at stage 3.
+// Colors and sizes for the whole shell.
+//
+// Colors come from the palette written by scripts/palette.py to
+// ~/.local/state/ronin/palette.json. PaletteFile watches that file, so a new
+// wallpaper updates the bar without a restart. If the file is missing, the
+// fallback values below are used.
 QtObject {
-    readonly property color surface: "#101418"
-    readonly property color textPrimary: "#e1e2e8"
-    readonly property color textMuted: "#c1c7ce"
-    readonly property color primary: "#a0cafd"
-    readonly property color tertiary: "#ddbce0"
-    readonly property color error: "#ffb4ab"
+    id: root
+
+    // Matugen roles. Empty until PaletteFile reports a palette.
+    property var roles: ({})
+
+    function role(name, fallback) {
+        return roles[name] !== undefined ? roles[name] : fallback
+    }
+
+    readonly property color surface: role("surface", "#101418")
+    readonly property color textPrimary: role("on_surface", "#e1e2e8")
+    readonly property color textMuted: role("on_surface_variant", "#c1c7ce")
+    readonly property color primary: role("primary", "#a0cafd")
+    readonly property color tertiary: role("tertiary", "#ddbce0")
+    readonly property color error: role("error", "#ffb4ab")
+    readonly property color secondary: role("secondary", "#bcc7db")
 
     readonly property string fontUi: "system-ui"
     readonly property string fontMono: "JetBrainsMono Nerd Font"

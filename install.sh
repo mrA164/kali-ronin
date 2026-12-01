@@ -101,9 +101,24 @@ ensure_cargo_tool() {
   fi
 }
 
+install_session_from_source() {
+  # Copy niri-session and the desktop entry from the source tree. They are
+  # tied to the source, so they are fetched from the pinned tag, not from the
+  # binary. Skipped when the entry already matches.
+  local tree="$BUILD/niri"
+  if [ ! -d "$tree" ]; then
+    rm -rf "$BUILD/niri-src"
+    mkdir -p "$BUILD"
+    git clone --depth 1 --branch "$NIRI_REF" "$NIRI_REPO" "$BUILD/niri-src"
+    tree="$BUILD/niri-src"
+  fi
+  install -Dm755 "$tree/resources/niri-session" "$BIN/niri-session"
+  install_session_entry "$tree/resources/niri.desktop"
+}
+
 install_session_entry() {
   # Display managers read /usr/share/wayland-sessions only.
-  local desktop="$BUILD/niri/resources/niri.desktop"
+  local desktop="$1"
   if [ -e /usr/share/wayland-sessions/niri.desktop ] && cmp -s "$desktop" /usr/share/wayland-sessions/niri.desktop; then
     return
   fi
@@ -118,6 +133,7 @@ install_session_entry() {
 install_niri() {
   if have niri && niri --version 2>/dev/null | grep -q "26.04"; then
     log "niri: present (26.04)"
+    install_session_from_source
     return
   fi
   if [ "$MODE" = check ]; then
@@ -131,7 +147,7 @@ install_niri() {
   (cd "$BUILD/niri" && cargo build --release --locked)
   install -Dm755 "$BUILD/niri/target/release/niri" "$BIN/niri"
   install -Dm755 "$BUILD/niri/resources/niri-session" "$BIN/niri-session"
-  install_session_entry
+  install_session_entry "$BUILD/niri/resources/niri.desktop"
   log "niri installed to $BIN/niri"
 }
 

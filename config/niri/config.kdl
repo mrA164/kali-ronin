@@ -37,8 +37,8 @@ layout {
 prefer-no-csd
 
 // The top bar is started by the shell, not by niri.
-// Enable once the quickshell config exists (stage 2).
-// spawn-at-startup "qs" "-c" "ronin"
+// Starts the top bar (quickshell config in config/quickshell/ronin).
+spawn-at-startup "qs" "-c" "ronin"
 
 binds {
     Mod+Return { spawn "kitty"; }

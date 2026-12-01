@@ -1,0 +1,9 @@
+singleton Theme 1.0 modules/Theme.qml
+WorkspaceDots 1.0 modules/WorkspaceDots.qml
+Clock 1.0 modules/Clock.qml
+Volume 1.0 modules/Volume.qml
+Brightness 1.0 modules/Brightness.qml
+Bluetooth 1.0 modules/Bluetooth.qml
+Wifi 1.0 modules/Wifi.qml
+Battery 1.0 modules/Battery.qml
+InputLanguage 1.0 modules/InputLanguage.qml

@@ -1,0 +1,64 @@
+// kali-ronin top bar.
+// Left: niri workspace dots. Center: date and time.
+// Right: volume, brightness, bluetooth, wifi, battery, input language.
+// Data comes from events (niri event-stream, Quickshell services), no polling
+// timers except the clock.
+
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
+import "modules"
+
+ShellRoot {
+    Variants {
+        model: Quickshell.screens
+
+        PanelWindow {
+            required property var modelData
+            screen: modelData
+
+            anchors {
+                top: true
+                left: true
+                right: true
+            }
+            implicitHeight: 34
+            color: "transparent"
+            exclusiveZone: implicitHeight
+
+            Rectangle {
+                anchors.fill: parent
+                color: Theme.surface
+
+                Item {
+                    anchors.fill: parent
+                    anchors.leftMargin: 10
+                    anchors.rightMargin: 10
+
+                    WorkspaceDots {
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                        output: modelData.name
+                    }
+
+                    Clock {
+                        anchors.centerIn: parent
+                    }
+
+                    Row {
+                        anchors.right: parent.right
+                        anchors.verticalCenter: parent.verticalCenter
+                        spacing: 12
+
+                        Volume { }
+                        Brightness { }
+                        Bluetooth { }
+                        Wifi { }
+                        Battery { }
+                        InputLanguage { }
+                    }
+                }
+            }
+        }
+    }
+}

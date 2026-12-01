@@ -1,0 +1,45 @@
+# kali-ronin theme tokens.
+#
+# Colors are not hard-coded here. The palette is generated from the wallpaper
+# by matugen (see scripts/palette.sh). This file names the roles the shell uses,
+# the text/background pairs that must meet contrast, and the fonts.
+
+[meta]
+name = "ronin"
+mode = "dark"                  # dark | light
+matugen_type = "scheme-tonal-spot"
+source = "wallpaper"           # wallpaper | fallback
+fallback_color = "#3a3a4a"     # used when the wallpaper gives no usable color
+
+[fonts]
+ui = "system-ui"               # system UI font, as in Noctalia
+mono = "JetBrainsMono Nerd Font"
+ui_size = 11
+mono_size = 11
+
+[contrast]
+min_ratio = 4.5                # WCAG AA for normal text
+# Pairs that must pass. Each pair is (text role, background role).
+pairs = [
+  ["on_background", "background"],
+  ["on_surface", "surface"],
+  ["on_primary", "primary"],
+  ["on_error", "error"],
+  ["on_surface_variant", "surface_variant"],
+]
+
+[shape]
+radius = 8                     # px, panel and cards
+radius_small = 6               # px, chips and dots
+border_width = 1               # px, thin separators only
+shadow = false
+
+[status]
+# Status icons keep their shape. Only the color comes from the palette.
+# Each status maps to one role, so meaning stays consistent across wallpapers.
+tunnel = "primary"             # VPN / tun0 up
+target = "tertiary"            # target set
+panic = "error"                # panic / alert
+network = "secondary"
+battery = "secondary"
+volume = "secondary"

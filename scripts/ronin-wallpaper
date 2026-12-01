@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Set the wallpaper that drives the palette.
+#
+# Usage: ronin-wallpaper <image>
+#
+# Writes the absolute path of the image to $XDG_STATE_HOME/ronin/wallpaper.
+# The systemd path unit (ronin-palette.path) sees that file change and runs
+# ronin-palette-update. Displaying the image is not done here.
+set -euo pipefail
+
+if [ "$#" -ne 1 ]; then
+  echo "usage: ronin-wallpaper <image>" >&2
+  exit 2
+fi
+
+img=$(realpath -e -- "$1") || { echo "ronin-wallpaper: no such file: $1" >&2; exit 1; }
+[ -f "$img" ] || { echo "ronin-wallpaper: not a regular file: $img" >&2; exit 1; }
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/ronin"
+mkdir -p "$state"
+
+# Write to a temp file and rename, so the path unit never sees a partial file.
+tmp=$(mktemp "$state/wallpaper.XXXXXX")
+printf '%s\n' "$img" > "$tmp"
+mv -f "$tmp" "$state/wallpaper"
+echo "wallpaper: $img"

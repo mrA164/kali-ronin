@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Regenerate the palette from the wallpaper recorded by ronin-wallpaper.
+#
+# Writes $XDG_STATE_HOME/ronin/palette.json atomically. On failure the previous
+# palette is kept, so the shell never loses its colors.
+set -euo pipefail
+
+repo=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+state="${XDG_STATE_HOME:-$HOME/.local/state}/ronin"
+wall_file="$state/wallpaper"
+out="$state/palette.json"
+
+[ -r "$wall_file" ] || { echo "ronin-palette-update: no wallpaper set (run ronin-wallpaper)" >&2; exit 1; }
+wall=$(head -n 1 "$wall_file")
+[ -f "$wall" ] || { echo "ronin-palette-update: wallpaper missing: $wall" >&2; exit 1; }
+
+mkdir -p "$state"
+tmp=$(mktemp "$state/palette.XXXXXX.json")
+trap 'rm -f "$tmp"' EXIT
+
+python3 "$repo/scripts/palette.py" "$wall" --out "$tmp"
+mv -f "$tmp" "$out"
+trap - EXIT
+echo "palette: $out (from $wall)"

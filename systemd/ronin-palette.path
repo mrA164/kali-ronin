@@ -1,0 +1,9 @@
+[Unit]
+Description=Regenerate kali-ronin palette when the wallpaper changes
+
+[Path]
+PathChanged=%h/.local/state/ronin/wallpaper
+Unit=ronin-palette.service
+
+[Install]
+WantedBy=default.target

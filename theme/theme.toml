@@ -10,6 +10,8 @@ mode = "dark"                  # dark | light
 matugen_type = "scheme-tonal-spot"
 source = "wallpaper"           # wallpaper | fallback
 fallback_color = "#3a3a4a"     # used when the wallpaper gives no usable color
+prefer = "saturation"          # which wallpaper color matugen uses as the seed:
+                               # saturation keeps the wallpaper hue (closest-to-fallback pulled blue to violet)
 
 [fonts]
 ui = "system-ui"               # system UI font, as in Noctalia

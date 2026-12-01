@@ -8,3 +8,4 @@ Wifi 1.0 modules/Wifi.qml
 Battery 1.0 modules/Battery.qml
 InputLanguage 1.0 modules/InputLanguage.qml
 PaletteFile 1.0 modules/PaletteFile.qml
+Wallpaper 1.0 modules/Wallpaper.qml

@@ -40,7 +40,8 @@ def contrast_ratio(a: str, b: str) -> float:
     return (hi + 0.05) / (lo + 0.05)
 
 
-def run_matugen(wallpaper: Path, mode: str, matugen_type: str, fallback: str) -> dict:
+def run_matugen(wallpaper: Path, mode: str, matugen_type: str, fallback: str,
+                prefer: str = "saturation") -> dict:
     """Call matugen in dry-run mode and return its parsed JSON."""
     exe = shutil.which("matugen")
     if exe is None:
@@ -49,7 +50,7 @@ def run_matugen(wallpaper: Path, mode: str, matugen_type: str, fallback: str) ->
         exe, "image", str(wallpaper),
         "--dry-run", "--json", "hex", "-q",
         "-m", mode, "-t", matugen_type,
-        "--prefer", "closest-to-fallback",
+        "--prefer", prefer,
         "--fallback-color", fallback,
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
@@ -95,7 +96,8 @@ def main(argv: list[str] | None = None) -> int:
 
     theme = tomllib.loads(args.theme.read_text(encoding="utf-8"))
     mode = args.mode or theme["meta"]["mode"]
-    raw = run_matugen(args.wallpaper, mode, theme["meta"]["matugen_type"], theme["meta"]["fallback_color"])
+    raw = run_matugen(args.wallpaper, mode, theme["meta"]["matugen_type"], theme["meta"]["fallback_color"],
+                      theme["meta"].get("prefer", "saturation"))
     roles = extract_roles(raw, mode)
     contrast = check_contrast(roles, theme["contrast"]["pairs"], theme["contrast"]["min_ratio"])
     failed = [c for c in contrast if not c["ok"]]

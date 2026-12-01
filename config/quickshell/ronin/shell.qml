@@ -13,6 +13,9 @@ ShellRoot {
     // Keeps Theme in sync with the generated palette.
     PaletteFile { }
 
+    // Wallpaper on the background layer, one per output.
+    Wallpaper { }
+
     Variants {
         model: Quickshell.screens
 

@@ -1,0 +1,38 @@
+# apt packages for kali-ronin, one per line. Versions are whatever Kali ships.
+# Runtime
+quickshell
+kitty
+starship
+zsh
+jq
+grim
+imagemagick
+fonts-jetbrains-mono
+fonts-nerd-symbols
+python3
+git
+
+# Build niri from source (cargo)
+cargo
+rustc
+clang
+libclang-dev
+pkgconf
+libseat-dev
+libgbm-dev
+libinput-dev
+libdisplay-info-dev
+libwayland-dev
+libxkbcommon-dev
+libudev-dev
+libdbus-1-dev
+libsystemd-dev
+libpipewire-0.3-dev
+libpixman-1-dev
+libdrm-dev
+libegl-dev
+libgles-dev
+libpango1.0-dev
+libcairo2-dev
+libglib2.0-dev
+libpam0g-dev

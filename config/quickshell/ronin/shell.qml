@@ -16,6 +16,9 @@ ShellRoot {
     // Wallpaper on the background layer, one per output.
     Wallpaper { }
 
+    // Notification daemon (org.freedesktop.Notifications).
+    Notifications { id: notifications }
+
     Variants {
         model: Quickshell.screens
 
@@ -61,6 +64,7 @@ ShellRoot {
                         Bluetooth { }
                         Wifi { }
                         Battery { }
+                        NotificationBell { count: notifications.count; onClear: notifications.clearAll }
                         InputLanguage { }
                     }
                 }

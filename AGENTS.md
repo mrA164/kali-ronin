@@ -13,6 +13,9 @@ UI, shell scripts for glue, matugen for palette generation.
   (Noctalia is MIT, iNiR is GPL-3.0: do not copy iNiR code).
 - Ideas may be reused. Code must be written from scratch.
 - matugen is GPL-2.0. Call it as an external program. Do not vendor or link it.
+- niri is GPL-3.0-or-later. Build it from source as a separate program. Do not
+  vendor or link it. Distribution of niri binaries follows GPL-3.0.
+- Quickshell is LGPL-3.0. Use it as a runtime dependency only.
 - Keep the copyright notice of any MIT code that is adapted.
 
 ## Scope and order

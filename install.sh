@@ -67,7 +67,7 @@ install_apt() {
   fi
   log "apt: missing $(echo "$todo" | wc -l) package(s)"
   if [ "$MODE" = check ]; then
-    echo "$todo" | sed 's/^/  missing: /'
+    while read -r pkg; do echo "  missing: $pkg"; done <<<"$todo"
     return
   fi
   if [ "$USE_SUDO" = 0 ]; then

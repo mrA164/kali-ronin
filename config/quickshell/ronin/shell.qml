@@ -19,6 +19,9 @@ ShellRoot {
     // Notification daemon (org.freedesktop.Notifications).
     Notifications { id: notifications }
 
+    // Pop-up cards for new notifications.
+    Toasts { source: notifications }
+
     Variants {
         model: Quickshell.screens
 

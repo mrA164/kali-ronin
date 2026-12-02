@@ -11,6 +11,9 @@ import Quickshell.Services.Notifications
 QtObject {
     id: root
 
+    // Emitted for every new notification, so toasts can show it.
+    signal arrived(var n)
+
     // Count shown on the bell. Updated when the tracked list changes.
     readonly property int count: server.trackedNotifications.values.length
 
@@ -23,6 +26,7 @@ QtObject {
         onNotification: n => {
             // Keep it in the history. Expiry is handled by the server.
             n.tracked = true
+            root.arrived(n)
         }
     }
 

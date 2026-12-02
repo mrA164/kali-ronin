@@ -242,6 +242,23 @@ install_zshrc() {
   rm -f "$tmp"
 }
 
+install_quickshell_config() {
+  # `qs -c ronin` (used by niri spawn-at-startup) looks in ~/.config/quickshell.
+  # A symlink keeps the repo as the single source: edits apply without a copy.
+  local link="$CFG/quickshell/ronin" target="$REPO/config/quickshell/ronin"
+  log "quickshell config: $link"
+  if [ "$MODE" = check ]; then
+    if [ -L "$link" ] && [ "$(readlink -f "$link")" = "$target" ]; then echo "  present"; else echo "  would link $link"; fi
+    return
+  fi
+  mkdir -p "$CFG/quickshell"
+  if [ -e "$link" ] && [ ! -L "$link" ]; then
+    backup_file "$link"
+    rm -rf "$link"
+  fi
+  ln -sfn "$target" "$link"
+}
+
 install_scripts() {
   log "scripts"
   if [ "$MODE" = check ]; then return; fi
@@ -267,6 +284,7 @@ main() {
   if [ "$MODE" = check ]; then
     ensure_cargo_tool matugen matugen "$MATUGEN_VERSION"
     install_niri
+    install_quickshell_config
     install_zshrc
     echo "check complete: nothing was changed"
     return
@@ -275,6 +293,7 @@ main() {
   install_niri
   install_scripts
   install_configs
+  install_quickshell_config
   install_zshrc
   install_units
   log "done. Backups (if any): $BACKUP"

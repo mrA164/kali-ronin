@@ -22,6 +22,9 @@ ShellRoot {
     // Pop-up cards for new notifications.
     Toasts { source: notifications }
 
+    // Application launcher (toggle over IPC).
+    Launcher { id: launcher }
+
     Variants {
         model: Quickshell.screens
 

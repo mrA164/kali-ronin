@@ -4,10 +4,11 @@
 
 include "colors.kdl"
 
-// Three named workspaces. Named workspaces always exist, even when empty.
-workspace "1"
-workspace "2"
-workspace "3"
+// Three named workspaces. Names are not numbers: niri reads a numeric
+// reference as a position, so names like "1" would jump to the wrong desk.
+workspace "web"
+workspace "pentest"
+workspace "misc"
 
 
 input {
@@ -53,12 +54,12 @@ binds {
     Mod+Right { focus-column-right; }
     Mod+Up    { focus-window-up; }
     Mod+Down  { focus-window-down; }
-    Mod+1 { focus-workspace "1"; }
-    Mod+2 { focus-workspace "2"; }
-    Mod+3 { focus-workspace "3"; }
-    Mod+Shift+1 { move-column-to-workspace "1"; }
-    Mod+Shift+2 { move-column-to-workspace "2"; }
-    Mod+Shift+3 { move-column-to-workspace "3"; }
+    Mod+1 { focus-workspace "web"; }
+    Mod+2 { focus-workspace "pentest"; }
+    Mod+3 { focus-workspace "misc"; }
+    Mod+Shift+1 { move-column-to-workspace "web"; }
+    Mod+Shift+2 { move-column-to-workspace "pentest"; }
+    Mod+Shift+3 { move-column-to-workspace "misc"; }
     Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
     Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
     Mod+Shift+E { quit; }

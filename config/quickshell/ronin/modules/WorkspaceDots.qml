@@ -2,13 +2,16 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// One dot per niri workspace on this output. Active dot uses the primary
-// color; occupied dots are filled, empty dots are outlined.
+// Dots for the named workspaces web, pentest, misc on this output, left to right
+// in that order. Unnamed (dynamic) workspaces are not shown.
+// Active: primary color. Named workspace with windows: filled. Empty: outline.
+// Click a dot to switch to that workspace.
 // Updates come from `niri msg --json event-stream`, no polling.
 Row {
     id: root
     property string output: ""
     property var workspaces: []
+    property var names: ["web", "pentest", "misc"]
     spacing: 6
 
     Process {
@@ -29,11 +32,21 @@ Row {
         }
     }
 
+    // Runs `niri msg action focus-workspace <name>` for a click.
+    Process {
+        id: focusProc
+        property string target: ""
+        command: ["niri", "msg", "action", "focus-workspace", target]
+    }
+
     function setWorkspaces(json) {
         try {
             const all = JSON.parse(json)
-            root.workspaces = all.filter(w => w.output === root.output)
-                                 .sort((a, b) => a.idx - b.idx)
+            // Keep only the named workspaces on this output, ordered by name.
+            const named = all.filter(w => w.output === root.output
+                                       && root.names.indexOf(w.name) !== -1)
+            named.sort((a, b) => root.names.indexOf(a.name) - root.names.indexOf(b.name))
+            root.workspaces = named
         } catch (e) {
             console.warn("workspaces parse failed:", e)
         }
@@ -53,6 +66,11 @@ Row {
         }
     }
 
+    function focus(name) {
+        focusProc.target = name
+        focusProc.running = true
+    }
+
     Repeater {
         model: root.workspaces
         delegate: Rectangle {
@@ -64,6 +82,13 @@ Row {
                  : (modelData.active_window_id !== null ? Theme.textMuted : "transparent")
             border.width: modelData.is_active ? 0 : 1
             border.color: Theme.textMuted
+
+            MouseArea {
+                anchors.fill: parent
+                anchors.margins: -4
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.focus(modelData.name)
+            }
         }
     }
 }

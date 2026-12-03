@@ -28,6 +28,12 @@ ShellRoot {
     // Screen lock (ext-session-lock, password through PAM).
     Lock { id: lock }
 
+    // Power menu (Mod+Escape).
+    PowerMenu { id: power }
+
+    // Volume on-screen display.
+    VolumeOsd { }
+
     Variants {
         model: Quickshell.screens
 

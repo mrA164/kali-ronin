@@ -13,3 +13,4 @@ Notifications 1.0 modules/Notifications.qml
 NotificationBell 1.0 modules/NotificationBell.qml
 Toasts 1.0 modules/Toasts.qml
 Launcher 1.0 modules/Launcher.qml
+Lock 1.0 modules/Lock.qml

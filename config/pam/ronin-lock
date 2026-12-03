@@ -1,0 +1,5 @@
+# kali-ronin screen lock: password check for the current user only.
+# Install as /etc/pam.d/ronin-lock (needs root). Same stack as other lock
+# screens: the normal Unix password through common-auth.
+auth      include   common-auth
+account   include   common-account

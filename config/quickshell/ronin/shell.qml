@@ -25,6 +25,9 @@ ShellRoot {
     // Application launcher (toggle over IPC).
     Launcher { id: launcher }
 
+    // Screen lock (ext-session-lock, password through PAM).
+    Lock { id: lock }
+
     Variants {
         model: Quickshell.screens
 

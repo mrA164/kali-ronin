@@ -24,57 +24,60 @@ Item {
         id: session
         locked: false
 
-        WlSessionLockSurface {
-            id: surface
-            Rectangle {
-                anchors.fill: parent
-                color: Theme.surface
+        // One lock surface per output, built from this component.
+        surface: Component {
+            WlSessionLockSurface {
+                    Rectangle {
+                    anchors.fill: parent
+                    color: Theme.surface
 
-                Column {
-                    anchors.centerIn: parent
-                    spacing: 16
-                    width: 320
+                    Column {
+                        anchors.centerIn: parent
+                        spacing: 16
+                        width: 320
 
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: Qt.formatDateTime(new Date(), "HH:mm")
-                        color: Theme.textPrimary
-                        font.family: Theme.fontMono
-                        font.pixelSize: Theme.fontSize * 4
-                    }
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: Qt.formatDateTime(new Date(), "HH:mm")
+                            color: Theme.textPrimary
+                            font.family: Theme.fontMono
+                            font.pixelSize: Theme.fontSize * 4
+                        }
 
-                    TextInput {
-                        id: field
-                        width: parent.width
-                        height: 40
-                        echoMode: TextInput.Password
-                        focus: session.locked
-                        color: Theme.textPrimary
-                        font.family: Theme.fontMono
-                        font.pixelSize: Theme.fontSize + 2
-                        horizontalAlignment: TextInput.AlignHCenter
-                        onAccepted: root.submit(text)
-                        Keys.onEscapePressed: text = ""
+                        TextInput {
+                            id: field
+                            width: parent.width
+                            height: 40
+                            echoMode: TextInput.Password
+                            focus: session.locked
+                            color: Theme.textPrimary
+                            font.family: Theme.fontMono
+                            font.pixelSize: Theme.fontSize + 2
+                            horizontalAlignment: TextInput.AlignHCenter
+                            onAccepted: root.submit(text)
+                            Keys.onEscapePressed: text = ""
 
-                        Rectangle {
-                            anchors.fill: parent
-                            anchors.margins: -6
-                            z: -1
-                            radius: Theme.radius
-                            color: "transparent"
-                            border.width: 1
-                            border.color: Theme.primary
+                            Rectangle {
+                                anchors.fill: parent
+                                anchors.margins: -6
+                                z: -1
+                                radius: Theme.radius
+                                color: "transparent"
+                                border.width: 1
+                                border.color: Theme.primary
+                            }
+                        }
+
+                        Text {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            text: root.busy ? "checking..." : root.status
+                            color: root.status !== "" ? Theme.error : Theme.textMuted
+                            font.family: Theme.fontUi
+                            font.pixelSize: Theme.fontSize
                         }
                     }
-
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: root.busy ? "checking..." : root.status
-                        color: root.status !== "" ? Theme.error : Theme.textMuted
-                        font.family: Theme.fontUi
-                        font.pixelSize: Theme.fontSize
-                    }
                 }
+
             }
         }
     }
@@ -114,7 +117,6 @@ Item {
 
     function lock() {
         status = ""
-        field.text = ""
         session.locked = true
     }
 

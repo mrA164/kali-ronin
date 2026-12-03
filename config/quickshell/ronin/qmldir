@@ -16,3 +16,4 @@ Launcher 1.0 modules/Launcher.qml
 Lock 1.0 modules/Lock.qml
 PowerMenu 1.0 modules/PowerMenu.qml
 VolumeOsd 1.0 modules/VolumeOsd.qml
+WallpaperPicker 1.0 modules/WallpaperPicker.qml

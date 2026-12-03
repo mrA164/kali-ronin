@@ -34,6 +34,9 @@ ShellRoot {
     // Volume on-screen display.
     VolumeOsd { }
 
+    // Wallpaper picker (Mod+W).
+    WallpaperPicker { id: wallpapers }
+
     Variants {
         model: Quickshell.screens
 

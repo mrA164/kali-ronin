@@ -53,6 +53,7 @@ binds {
     Mod+D { spawn "qs" "-c" "ronin" "ipc" "call" "launcher" "toggle"; }
     Mod+Shift+L { spawn "qs" "-c" "ronin" "ipc" "call" "lock" "lock"; }
     Mod+Escape { spawn "qs" "-c" "ronin" "ipc" "call" "power" "toggle"; }
+    Mod+W { spawn "qs" "-c" "ronin" "ipc" "call" "wallpapers" "toggle"; }
     Mod+Left  { focus-column-left; }
     Mod+Right { focus-column-right; }
     Mod+Up    { focus-window-up; }

@@ -61,7 +61,11 @@ Item {
 
     function toggle() {
         root.open = !root.open
-        if (root.open) scan()
+        if (root.open) {
+            scan()
+            grid.currentIndex = 0
+            grid.forceActiveFocus()
+        }
     }
 
     // Set the wallpaper: the same path the palette and the bar already use.
@@ -70,6 +74,8 @@ Item {
         property string path: ""
         command: ["sh", "-c", "\"$HOME/.local/bin/ronin-wallpaper\" \"$1\"", "ronin-wallpaper", path]
     }
+
+    onFilesChanged: grid.currentIndex = 0
 
     function choose(path) {
         setter.path = path
@@ -123,6 +129,21 @@ Item {
 
             GridView {
                 id: grid
+                focus: root.open
+                currentIndex: 0
+                keyNavigationWraps: true
+                highlightFollowsCurrentItem: true
+                highlight: Rectangle {
+                    width: grid.cellWidth
+                    height: grid.cellHeight
+                    color: "transparent"
+                    border.width: 2
+                    border.color: Theme.primary
+                    radius: Theme.radius
+                }
+                Keys.onReturnPressed: if (root.files.length > 0) root.choose(root.files[currentIndex])
+                Keys.onEnterPressed: if (root.files.length > 0) root.choose(root.files[currentIndex])
+                Keys.onEscapePressed: root.open = false
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: title.bottom

@@ -259,6 +259,20 @@ install_quickshell_config() {
   ln -sfn "$target" "$link"
 }
 
+check_services() {
+  # The panel reads audio, network, Bluetooth and battery from these services.
+  # Report what is not running; do not fail the install (some are optional).
+  log "services"
+  local svc
+  for svc in pipewire wireplumber NetworkManager bluetooth upower; do
+    if systemctl is-active --quiet "$svc" 2>/dev/null || systemctl --user is-active --quiet "$svc" 2>/dev/null; then
+      echo "  running: $svc"
+    else
+      warn "$svc is not running: the matching panel module will show nothing until it starts"
+    fi
+  done
+}
+
 install_scripts() {
   log "scripts"
   if [ "$MODE" = check ]; then return; fi
@@ -294,6 +308,7 @@ main() {
   install_scripts
   install_configs
   install_quickshell_config
+  check_services
   install_zshrc
   install_units
   log "done. Backups (if any): $BACKUP"

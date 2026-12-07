@@ -38,3 +38,26 @@ libglib2.0-dev
 libpam0g-dev
 zsh-autosuggestions
 zsh-syntax-highlighting
+
+# Desktop services for niri without a desktop environment.
+# Audio (panel volume, OSD)
+pipewire
+pipewire-pulse
+wireplumber
+# Network and Bluetooth (panel icons)
+network-manager
+bluez
+# Battery (panel icon)
+upower
+# Authentication agent (sudo prompts from GUI apps)
+lxpolkit
+# Portals for file pickers and screenshots (wlroots backend; no GNOME shell)
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+# Session and user bus
+seatd
+dbus-user-session
+# Fonts and icons
+fonts-noto
+fonts-noto-color-emoji
+papirus-icon-theme

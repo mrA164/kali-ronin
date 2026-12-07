@@ -37,6 +37,9 @@ ShellRoot {
     // Wallpaper picker (Mod+W).
     WallpaperPicker { id: wallpapers }
 
+    // Control Center (Mod+C).
+    ControlCenter { id: center; notifications: notifications }
+
     Variants {
         model: Quickshell.screens
 

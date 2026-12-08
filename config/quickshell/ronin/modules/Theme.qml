@@ -24,6 +24,7 @@ QtObject {
     readonly property color tertiary: role("tertiary", "#ddbce0")
     readonly property color error: role("error", "#ffb4ab")
     readonly property color secondary: role("secondary", "#bcc7db")
+    readonly property color surfaceContainer: role("surface_container", "#1e1b1f")
 
     readonly property string fontUi: "system-ui"
     readonly property string fontMono: "JetBrainsMono Nerd Font"

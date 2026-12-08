@@ -30,6 +30,17 @@ QtObject {
         }
     }
 
+    // Tracked notifications, newest first.
+    readonly property var history: {
+        const items = server.trackedNotifications.values.slice()
+        return items.reverse()
+    }
+
+    // Close one notification and remove it from the history.
+    function dismissOne(n) {
+        if (n) n.dismiss()
+    }
+
     function clearAll() {
         const items = server.trackedNotifications.values.slice()
         for (let i = 0; i < items.length; i++) items[i].dismiss()

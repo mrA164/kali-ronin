@@ -40,6 +40,9 @@ ShellRoot {
     // Control Center (Mod+C).
     ControlCenter { id: center; notifications: notifications }
 
+    // Notification history list (Mod+N).
+    NotificationHistory { id: history; notifications: notifications }
+
     Variants {
         model: Quickshell.screens
 

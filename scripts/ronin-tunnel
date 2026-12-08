@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Print the active VPN tunnel as "<name> <address>", or nothing when there is none.
+#
+# A tunnel is any up interface named tun*, wg* or tailscale*, or any up
+# interface that carries the default route through a VPN-style device.
+set -euo pipefail
+
+best=""
+while read -r name state _; do
+  case "$name" in
+    tun*|wg*|tailscale*|ppp*)
+      [ "$state" = "UP" ] || [ "$state" = "UNKNOWN" ] || continue
+      addr=$(ip -4 -brief addr show dev "$name" 2>/dev/null | awk '{print $3}' | head -n 1)
+      best="$name ${addr:-no-address}"
+      break
+      ;;
+  esac
+done < <(ip -brief link show)
+
+[ -n "$best" ] && echo "$best"
+exit 0

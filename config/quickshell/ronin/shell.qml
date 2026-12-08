@@ -88,6 +88,7 @@ ShellRoot {
                         Bluetooth { }
                         Wifi { }
                         Battery { }
+                        PentestStatus { }
                         NotificationBell { count: notifications.count; onClear: notifications.clearAll }
                         InputLanguage { }
                     }

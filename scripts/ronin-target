@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Set, clear or show the current engagement target shown in the bar.
+#
+#   ronin-target set <ip-or-host>
+#   ronin-target clear
+#   ronin-target show
+#
+# The target is one line in $XDG_STATE_HOME/ronin/target. The bar watches that
+# file, so a change shows up at once without polling.
+set -euo pipefail
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/ronin"
+file="$state/target"
+mkdir -p "$state"
+
+cmd="${1:-show}"
+case "$cmd" in
+  set)
+    [ "$#" -eq 2 ] || { echo "usage: ronin-target set <ip-or-host>" >&2; exit 2; }
+    value="$2"
+    # Accept IPv4, IPv6 and host names only; refuse anything with spaces or shell metacharacters.
+    if ! [[ "$value" =~ ^[A-Za-z0-9._:-]{1,253}$ ]]; then
+      echo "ronin-target: not a valid IP or host name: $value" >&2
+      exit 1
+    fi
+    tmp=$(mktemp "$state/target.XXXXXX")
+    printf '%s\n' "$value" > "$tmp"
+    mv -f "$tmp" "$file"
+    echo "target: $value"
+    ;;
+  clear)
+    rm -f "$file"
+    echo "target cleared"
+    ;;
+  show)
+    if [ -s "$file" ]; then head -n 1 "$file"; else echo "(no target)"; fi
+    ;;
+  *)
+    echo "usage: ronin-target set <ip-or-host> | clear | show" >&2
+    exit 2
+    ;;
+esac

@@ -37,4 +37,8 @@ QtObject {
     readonly property int barHeight: 36
     readonly property int barPadding: 14
     readonly property int barSpacing: 10
+
+    // Motion. Off in lite mode (the default): windows appear at once.
+    readonly property bool animations: false
+    readonly property int motion: 180
 }

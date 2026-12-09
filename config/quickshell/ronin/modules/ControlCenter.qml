@@ -232,6 +232,11 @@ Item {
             color: Theme.surface
             border.width: 1
             border.color: Theme.primary
+            opacity: root.open ? 1 : 0
+            Behavior on opacity {
+                enabled: Theme.animations
+                NumberAnimation { duration: Theme.motion; easing.type: Easing.OutCubic }
+            }
 
             Keys.onEscapePressed: root.toggle()
 

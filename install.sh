@@ -114,7 +114,9 @@ install_session_from_source() {
   fi
   install -Dm755 "$tree/resources/niri-session" "$BIN/niri-session"
   # niri-session starts niri through systemd --user, so the unit must exist.
-  install -Dm644 "$tree/resources/niri.service" "$HOME/.config/systemd/user/niri.service"
+  # The user manager does not see ~/.local/bin in its PATH, so point the unit at the binary.
+  sed "s|^ExecStart=niri |ExecStart=$BIN/niri |" "$tree/resources/niri.service" > "$HOME/.config/systemd/user/niri.service.tmp"
+  mv -f "$HOME/.config/systemd/user/niri.service.tmp" "$HOME/.config/systemd/user/niri.service"
   install -Dm644 "$tree/resources/niri-shutdown.target" "$HOME/.config/systemd/user/niri-shutdown.target"
   systemctl --user daemon-reload
   install_session_entry "$tree/resources/niri.desktop"

@@ -279,6 +279,8 @@ install_scripts() {
   mkdir -p "$BIN" "$STATE"
   ln -sf "$REPO/scripts/ronin-wallpaper" "$BIN/ronin-wallpaper"
   ln -sf "$REPO/scripts/ronin-palette-update" "$BIN/ronin-palette-update"
+  ln -sf "$REPO/scripts/ronin-target" "$BIN/ronin-target"
+  ln -sf "$REPO/scripts/ronin-tunnel" "$BIN/ronin-tunnel"
 }
 
 install_units() {

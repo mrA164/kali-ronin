@@ -283,6 +283,8 @@ install_scripts() {
   ln -sf "$REPO/scripts/ronin-palette-update" "$BIN/ronin-palette-update"
   ln -sf "$REPO/scripts/ronin-target" "$BIN/ronin-target"
   ln -sf "$REPO/scripts/ronin-tunnel" "$BIN/ronin-tunnel"
+  ln -sf "$REPO/scripts/ronin-wallpapers-setup" "$BIN/ronin-wallpapers-setup"
+  "$REPO/scripts/ronin-wallpapers-setup"
 }
 
 install_units() {

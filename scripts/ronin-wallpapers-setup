@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Create the wallpaper folder and copy the default wallpapers into it.
+#
+#   ronin-wallpapers-setup
+#
+# Folder: ~/Pictures/Wallpapers (the picker reads this folder by default).
+# Defaults come from config/wallpapers/ in the repo. Files already in the
+# folder are never overwritten, so your own pictures stay as they are.
+set -euo pipefail
+
+repo=$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)
+src="$repo/config/wallpapers"
+dst="$HOME/Pictures/Wallpapers"
+
+mkdir -p "$dst"
+
+copied=0
+if [ -d "$src" ]; then
+  for f in "$src"/*; do
+    [ -f "$f" ] || continue
+    name=$(basename "$f")
+    if [ -e "$dst/$name" ]; then
+      continue
+    fi
+    cp "$f" "$dst/$name"
+    copied=$((copied + 1))
+  done
+fi
+
+echo "wallpapers: $dst ($copied copied, $(find "$dst" -maxdepth 1 -type f | wc -l) total)"

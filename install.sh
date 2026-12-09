@@ -275,6 +275,17 @@ check_services() {
   done
 }
 
+install_environment() {
+  # Session environment for Qt apps (qt6ct). Read at login, so a re-login is needed.
+  local dst="$CFG/environment.d/ronin-qt.conf"
+  log "environment: $dst"
+  if [ "$MODE" = check ]; then
+    if [ -e "$dst" ] && cmp -s "$REPO/config/environment.d/ronin-qt.conf" "$dst"; then echo "  present"; else echo "  would write $dst"; fi
+    return
+  fi
+  install_file "$REPO/config/environment.d/ronin-qt.conf" "$dst"
+}
+
 install_scripts() {
   log "scripts"
   if [ "$MODE" = check ]; then return; fi
@@ -305,6 +316,7 @@ main() {
     ensure_cargo_tool matugen matugen "$MATUGEN_VERSION"
     install_niri
     install_quickshell_config
+    install_environment
     install_zshrc
     echo "check complete: nothing was changed"
     return
@@ -314,6 +326,7 @@ main() {
   install_scripts
   install_configs
   install_quickshell_config
+  install_environment
   check_services
   install_zshrc
   install_units

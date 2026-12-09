@@ -239,6 +239,48 @@ def render_qt(roles: dict[str, str]) -> str:
     )
 
 
+def _rgb(hex_color: str) -> str:
+    h = hex_color.lstrip("#")
+    return f"{int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)}"
+
+
+def render_kde_colors(roles: dict[str, str]) -> str:
+    # KDE colour scheme read by KColorScheme (Dolphin and other KDE apps).
+    # Without it, KDE frameworks keep their own colours over the qt6ct palette.
+    bg = pick(roles, "surface")
+    fg = pick(roles, "on_surface")
+    muted = pick(roles, "on_surface_variant")
+    container = pick(roles, "surface_container")
+    container_high = pick(roles, "surface_container_high")
+    primary = pick(roles, "primary")
+    on_primary = pick(roles, "on_primary")
+    error = pick(roles, "error")
+    tertiary = pick(roles, "tertiary")
+    secondary = pick(roles, "secondary")
+    def section(name, bg_n, bg_alt, fg_n, dec_focus, dec_hover):
+        return (f"[Colors:{name}]\n"
+                f"BackgroundNormal={_rgb(bg_n)}\n"
+                f"BackgroundAlternate={_rgb(bg_alt)}\n"
+                f"ForegroundNormal={_rgb(fg_n)}\n"
+                f"ForegroundActive={_rgb(tertiary)}\n"
+                f"ForegroundInactive={_rgb(muted)}\n"
+                f"ForegroundNegative={_rgb(error)}\n"
+                f"ForegroundLink={_rgb(tertiary)}\n"
+                f"DecorationFocus={_rgb(dec_focus)}\n"
+                f"DecorationHover={_rgb(dec_hover)}\n\n")
+    return (
+        "[ColorEffects:Disabled]\nColor=56,56,56\nColorAmount=0\n\n"
+        "[ColorEffects:Inactive]\nChangeSelectionColor=true\n\n"
+        "[General]\nColorScheme=Ronin\nName=Ronin\nshadeSortColumn=true\n\n"
+        + section("Window", bg, container, fg, primary, primary)
+        + section("View", bg, container, fg, primary, primary)
+        + section("Button", container_high, container, fg, primary, primary)
+        + section("Tooltip", container_high, container_high, fg, primary, primary)
+        + section("Complementary", container, container, fg, primary, primary)
+        + section("Selection", primary, primary, on_primary, primary, primary)
+    )
+
+
 def render_niri(roles: dict[str, str]) -> str:
     active = pick(roles, "primary")
     inactive = pick(roles, "outline_variant")
@@ -290,6 +332,7 @@ def main(argv: list[str] | None = None) -> int:
         zsh = render_zsh(roles)
         gtk = render_gtk(roles)
         qt = render_qt(roles)
+        kde_colors = render_kde_colors(roles)
     except (OSError, ValueError, KeyError) as exc:
         print(f"render-theme: {exc}", file=sys.stderr)
         return 1
@@ -304,6 +347,8 @@ def main(argv: list[str] | None = None) -> int:
     write_atomic(args.out.parent / ".themes" / "ronin" / "gtk-3.0" / "gtk.css", gtk)
     write_atomic(args.out.parent / ".themes" / "ronin" / "gtk-4.0" / "gtk.css", gtk)
     write_atomic(args.out / "qt6ct" / "colors" / "ronin.conf", qt)
+    # KDE colour scheme, in the user's KDE data dir (not the config dir).
+    write_atomic(args.out.parent / ".local" / "share" / "color-schemes" / "Ronin.colors", kde_colors)
     print(f"rendered: {args.out}/kitty/current-theme.conf, {args.out}/niri/colors.kdl, {args.out}/starship.toml")
     return 0
 

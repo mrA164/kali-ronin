@@ -76,14 +76,14 @@ Item {
         Rectangle {
             width: parent ? parent.width : 300
             height: 44
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: root.wifiOn ? Theme.primary : Theme.textMuted
             Text {
                 anchors.centerIn: parent
                 text: "Wi-Fi" + (root.wifiOn ? ": on" : ": off")
                 color: root.wifiOn ? Theme.surface : Theme.textPrimary
                 font.family: Theme.fontUi
-                font.pixelSize: Theme.fontSize
+                font.pixelSize: Theme.fontBody
             }
             MouseArea {
                 anchors.fill: parent
@@ -97,14 +97,14 @@ Item {
         Rectangle {
             width: parent ? parent.width : 300
             height: 44
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: root.btOn ? Theme.primary : Theme.textMuted
             Text {
                 anchors.centerIn: parent
                 text: "Bluetooth" + (root.btOn ? ": on" : ": off")
                 color: root.btOn ? Theme.surface : Theme.textPrimary
                 font.family: Theme.fontUi
-                font.pixelSize: Theme.fontSize
+                font.pixelSize: Theme.fontBody
             }
             MouseArea {
                 anchors.fill: parent
@@ -121,16 +121,16 @@ Item {
             Rectangle {
                 width: 70
                 height: 30
-                radius: Theme.radius - 2
+                radius: Theme.radiusChip
                 color: root.muted ? Theme.error : "transparent"
-                border.width: 1
+                border.width: Theme.borderWidth
                 border.color: root.muted ? Theme.error : Theme.textMuted
                 Text {
                     anchors.centerIn: parent
                     text: root.muted ? "muted" : "sound"
                     color: root.muted ? Theme.surface : Theme.textPrimary
                     font.family: Theme.fontUi
-                    font.pixelSize: Theme.fontSize
+                    font.pixelSize: Theme.fontBody
                 }
                 MouseArea {
                     anchors.fill: parent
@@ -163,7 +163,7 @@ Item {
                 text: Math.round(root.volume * 100) + "%"
                 color: Theme.textPrimary
                 font.family: Theme.fontMono
-                font.pixelSize: Theme.fontSize
+                font.pixelSize: Theme.fontBody
             }
         }
     }
@@ -173,16 +173,16 @@ Item {
         Rectangle {
             width: parent ? parent.width : 300
             height: 34
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: "transparent"
-            border.width: 1
+            border.width: Theme.borderWidth
             border.color: Theme.textMuted
             Text {
                 anchors.centerIn: parent
                 text: "Power menu  (Mod+Esc)"
                 color: Theme.textPrimary
                 font.family: Theme.fontUi
-                font.pixelSize: Theme.fontSize
+                font.pixelSize: Theme.fontBody
             }
             MouseArea {
                 anchors.fill: parent
@@ -203,7 +203,7 @@ Item {
                   : "No notifications"
             color: Theme.textMuted
             font.family: Theme.fontUi
-            font.pixelSize: Theme.fontSize
+            font.pixelSize: Theme.fontBody
             wrapMode: Text.Wrap
         }
     }
@@ -228,9 +228,9 @@ Item {
             id: card
             width: parent.width
             implicitHeight: content.implicitHeight + 24
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: Theme.surface
-            border.width: 1
+            border.width: Theme.borderWidth
             border.color: Theme.primary
             opacity: root.open ? 1 : 0
             Behavior on opacity {
@@ -260,9 +260,9 @@ Item {
                             required property int index
                             Layout.fillWidth: true
                             height: 30
-                            radius: Theme.radius - 2
+                            radius: Theme.radiusChip
                             color: root.tab === index ? Theme.primary : "transparent"
-                            border.width: 1
+                            border.width: Theme.borderWidth
                             border.color: Theme.textMuted
 
                             Text {
@@ -270,7 +270,7 @@ Item {
                                 text: modelData
                                 color: root.tab === index ? Theme.surface : Theme.textPrimary
                                 font.family: Theme.fontUi
-                                font.pixelSize: Theme.fontSize
+                                font.pixelSize: Theme.fontBody
                             }
                             MouseArea {
                                 anchors.fill: parent
@@ -290,16 +290,16 @@ Item {
                     Rectangle {
                         Layout.fillWidth: true
                         height: 26
-                        radius: Theme.radius - 2
+                        radius: Theme.radiusChip
                         color: "transparent"
-                        border.width: 1
+                        border.width: Theme.borderWidth
                         border.color: Theme.textMuted
                         Text {
                             anchors.centerIn: parent
                             text: root.editing ? "Done" : "Edit layout"
                             color: Theme.textPrimary
                             font.family: Theme.fontUi
-                            font.pixelSize: Theme.fontSize - 1
+                            font.pixelSize: Theme.fontSmall
                         }
                         MouseArea {
                             anchors.fill: parent
@@ -330,20 +330,20 @@ Item {
 
                                 Rectangle {
                                     width: 56; height: 22; radius: 4
-                                    color: "transparent"; border.width: 1; border.color: Theme.textMuted
-                                    Text { anchors.centerIn: parent; text: "up"; color: Theme.textPrimary; font.pixelSize: Theme.fontSize - 1; font.family: Theme.fontUi }
+                                    color: "transparent"; border.width: Theme.borderWidth; border.color: Theme.textMuted
+                                    Text { anchors.centerIn: parent; text: "up"; color: Theme.textPrimary; font.pixelSize: Theme.fontSmall; font.family: Theme.fontUi }
                                     MouseArea { anchors.fill: parent; onClicked: layout.move(parent.parent.full, -1) }
                                 }
                                 Rectangle {
                                     width: 56; height: 22; radius: 4
-                                    color: "transparent"; border.width: 1; border.color: Theme.textMuted
-                                    Text { anchors.centerIn: parent; text: "down"; color: Theme.textPrimary; font.pixelSize: Theme.fontSize - 1; font.family: Theme.fontUi }
+                                    color: "transparent"; border.width: Theme.borderWidth; border.color: Theme.textMuted
+                                    Text { anchors.centerIn: parent; text: "down"; color: Theme.textPrimary; font.pixelSize: Theme.fontSmall; font.family: Theme.fontUi }
                                     MouseArea { anchors.fill: parent; onClicked: layout.move(parent.parent.full, 1) }
                                 }
                                 Rectangle {
                                     width: 80; height: 22; radius: 4
-                                    color: "transparent"; border.width: 1; border.color: Theme.textMuted
-                                    Text { anchors.centerIn: parent; text: "hide"; color: Theme.textPrimary; font.pixelSize: Theme.fontSize - 1; font.family: Theme.fontUi }
+                                    color: "transparent"; border.width: Theme.borderWidth; border.color: Theme.textMuted
+                                    Text { anchors.centerIn: parent; text: "hide"; color: Theme.textPrimary; font.pixelSize: Theme.fontSmall; font.family: Theme.fontUi }
                                     MouseArea { anchors.fill: parent; onClicked: layout.setEnabled(parent.parent.full, false) }
                                 }
                             }
@@ -358,16 +358,16 @@ Item {
                             required property int index
                             Layout.fillWidth: true
                             height: 26
-                            radius: Theme.radius - 2
+                            radius: Theme.radiusChip
                             color: "transparent"
-                            border.width: 1
+                            border.width: Theme.borderWidth
                             border.color: Theme.textMuted
                             Text {
                                 anchors.centerIn: parent
                                 text: "show " + layout.labelFor(modelData.id)
                                 color: Theme.textMuted
                                 font.family: Theme.fontUi
-                                font.pixelSize: Theme.fontSize - 1
+                                font.pixelSize: Theme.fontSmall
                             }
                             MouseArea {
                                 anchors.fill: parent
@@ -388,7 +388,7 @@ Item {
                         text: "No notifications"
                         color: Theme.textMuted
                         font.family: Theme.fontUi
-                        font.pixelSize: Theme.fontSize
+                        font.pixelSize: Theme.fontBody
                     }
 
                     Repeater {
@@ -399,9 +399,9 @@ Item {
                             required property var modelData
                             Layout.fillWidth: true
                             implicitHeight: col.implicitHeight + 12
-                            radius: Theme.radius - 2
+                            radius: Theme.radiusChip
                             color: Theme.surface
-                            border.width: 1
+                            border.width: Theme.borderWidth
                             border.color: Theme.textMuted
 
                             Column {
@@ -417,7 +417,7 @@ Item {
                                     text: modelData.appName || "notification"
                                     color: Theme.textMuted
                                     font.family: Theme.fontMono
-                                    font.pixelSize: Theme.fontSize - 1
+                                    font.pixelSize: Theme.fontSmall
                                     elide: Text.ElideRight
                                 }
                                 Text {
@@ -425,7 +425,7 @@ Item {
                                     text: modelData.summary
                                     color: Theme.textPrimary
                                     font.family: Theme.fontUi
-                                    font.pixelSize: Theme.fontSize
+                                    font.pixelSize: Theme.fontBody
                                     font.bold: true
                                     wrapMode: Text.Wrap
                                 }
@@ -437,9 +437,9 @@ Item {
                         visible: root.notifications && root.notifications.count > 0
                         Layout.fillWidth: true
                         height: 30
-                        radius: Theme.radius - 2
+                        radius: Theme.radiusChip
                         color: "transparent"
-                        border.width: 1
+                        border.width: Theme.borderWidth
                         border.color: Theme.textMuted
 
                         Text {
@@ -447,7 +447,7 @@ Item {
                             text: "Clear all"
                             color: Theme.textPrimary
                             font.family: Theme.fontUi
-                            font.pixelSize: Theme.fontSize
+                            font.pixelSize: Theme.fontBody
                         }
                         MouseArea {
                             anchors.fill: parent

@@ -91,9 +91,9 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
             anchors.topMargin: 120
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: Theme.surface
-            border.width: 1
+            border.width: Theme.borderWidth
             border.color: Theme.primary
 
             // Swallow clicks inside the panel so they do not close it.
@@ -110,7 +110,7 @@ Item {
                 text: root.query
                 color: Theme.textPrimary
                 font.family: Theme.fontUi
-                font.pixelSize: Theme.fontSize + 3
+                font.pixelSize: Theme.fontTitle + 1
                 onTextChanged: root.query = text
                 Keys.onEscapePressed: root.toggle()
                 Keys.onReturnPressed: root.launchFirst()
@@ -145,7 +145,7 @@ Item {
                     required property int index
                     width: list.width
                     height: 34
-                    radius: Theme.radius - 2
+                    radius: Theme.radiusChip
                     color: index === list.currentIndex ? Theme.primary : "transparent"
 
                     Text {
@@ -155,7 +155,7 @@ Item {
                         text: modelData.name
                         color: index === list.currentIndex ? Theme.surface : Theme.textPrimary
                         font.family: Theme.fontUi
-                        font.pixelSize: Theme.fontSize + 1
+                        font.pixelSize: Theme.fontBody + 1
                     }
 
                     MouseArea {

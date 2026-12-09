@@ -33,6 +33,18 @@ QtObject {
     readonly property int fontSize: 12
     readonly property int radius: 8
 
+    // Card scale: one set of spacing, radii and text sizes for every card.
+    readonly property int space1: 4
+    readonly property int space2: 8
+    readonly property int space3: 12
+    readonly property int space4: 16
+    readonly property int radiusCard: 8
+    readonly property int radiusChip: 6
+    readonly property int borderWidth: 1
+    readonly property int fontSmall: fontSize - 1
+    readonly property int fontBody: fontSize
+    readonly property int fontTitle: fontSize + 2
+
     // Bar layout. Sizes live here only; theme/theme.toml holds colors and roles.
     readonly property int barHeight: 36
     readonly property int barPadding: 14

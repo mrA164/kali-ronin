@@ -106,9 +106,9 @@ Item {
             width: Math.min(parent.width - 80, 3 * 220 + 4 * 16)
             height: Math.min(parent.height - 160, grid.contentHeight + 56)
             anchors.centerIn: parent
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: Theme.surface
-            border.width: 1
+            border.width: Theme.borderWidth
             border.color: Theme.primary
 
             // Swallow clicks inside the panel.
@@ -124,7 +124,7 @@ Item {
                 text: root.files.length > 0 ? "Wallpapers" : "No images in " + (root.folder || "any folder")
                 color: Theme.textPrimary
                 font.family: Theme.fontUi
-                font.pixelSize: Theme.fontSize + 2
+                font.pixelSize: Theme.fontTitle
             }
 
             GridView {
@@ -139,7 +139,7 @@ Item {
                     color: "transparent"
                     border.width: 2
                     border.color: Theme.primary
-                    radius: Theme.radius
+                    radius: Theme.radiusCard
                 }
                 Keys.onReturnPressed: if (root.files.length > 0) root.choose(root.files[currentIndex])
                 Keys.onEnterPressed: if (root.files.length > 0) root.choose(root.files[currentIndex])
@@ -162,7 +162,7 @@ Item {
                     Rectangle {
                         anchors.fill: parent
                         anchors.margins: 8
-                        radius: Theme.radius
+                        radius: Theme.radiusCard
                         color: Theme.textMuted
                         clip: true
 

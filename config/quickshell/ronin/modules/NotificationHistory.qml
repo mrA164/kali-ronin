@@ -37,9 +37,9 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            radius: Theme.radius
+            radius: Theme.radiusCard
             color: Theme.surface
-            border.width: 1
+            border.width: Theme.borderWidth
             border.color: Theme.primary
 
             Keys.onEscapePressed: root.toggle()
@@ -58,23 +58,23 @@ Item {
                     text: "Notifications"
                     color: Theme.textPrimary
                     font.family: Theme.fontUi
-                    font.pixelSize: Theme.fontSize + 2
+                    font.pixelSize: Theme.fontTitle
                     font.bold: true
                 }
                 Rectangle {
                     visible: root.notifications && root.notifications.count > 0
                     width: 96
                     height: 26
-                    radius: Theme.radius - 2
+                    radius: Theme.radiusChip
                     color: "transparent"
-                    border.width: 1
+                    border.width: Theme.borderWidth
                     border.color: Theme.textMuted
                     Text {
                         anchors.centerIn: parent
                         text: "Clear all"
                         color: Theme.textPrimary
                         font.family: Theme.fontUi
-                        font.pixelSize: Theme.fontSize - 1
+                        font.pixelSize: Theme.fontSmall
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -89,7 +89,7 @@ Item {
                 text: "No notifications"
                 color: Theme.textMuted
                 font.family: Theme.fontUi
-                font.pixelSize: Theme.fontSize
+                font.pixelSize: Theme.fontBody
             }
 
             ListView {
@@ -108,9 +108,9 @@ Item {
                     required property var modelData
                     width: list.width
                     implicitHeight: col.implicitHeight + 16
-                    radius: Theme.radius - 2
+                    radius: Theme.radiusChip
                     color: Theme.surfaceContainer
-                    border.width: 1
+                    border.width: Theme.borderWidth
                     border.color: modelData.urgency === NotificationUrgency.Critical
                                   ? Theme.error : Theme.textMuted
 
@@ -128,7 +128,7 @@ Item {
                             text: modelData.appName || "notification"
                             color: Theme.textMuted
                             font.family: Theme.fontMono
-                            font.pixelSize: Theme.fontSize - 1
+                            font.pixelSize: Theme.fontSmall
                             elide: Text.ElideRight
                         }
                         Text {
@@ -136,7 +136,7 @@ Item {
                             text: modelData.summary
                             color: Theme.textPrimary
                             font.family: Theme.fontUi
-                            font.pixelSize: Theme.fontSize
+                            font.pixelSize: Theme.fontBody
                             font.bold: true
                             wrapMode: Text.Wrap
                         }
@@ -146,7 +146,7 @@ Item {
                             text: modelData.body
                             color: Theme.textPrimary
                             font.family: Theme.fontUi
-                            font.pixelSize: Theme.fontSize - 1
+                            font.pixelSize: Theme.fontSmall
                             wrapMode: Text.Wrap
                             textFormat: Text.PlainText
                         }
@@ -162,14 +162,14 @@ Item {
                         height: 22
                         radius: 11
                         color: "transparent"
-                        border.width: 1
+                        border.width: Theme.borderWidth
                         border.color: Theme.textMuted
                         Text {
                             anchors.centerIn: parent
                             text: "x"
                             color: Theme.textMuted
                             font.family: Theme.fontUi
-                            font.pixelSize: Theme.fontSize - 1
+                            font.pixelSize: Theme.fontSmall
                         }
                         MouseArea {
                             anchors.fill: parent

@@ -28,6 +28,11 @@ QtObject {
 
     readonly property string fontUi: "system-ui"
     readonly property string fontMono: "JetBrainsMono Nerd Font"
-    readonly property int fontSize: 11
+    readonly property int fontSize: 12
     readonly property int radius: 8
+
+    // Bar layout. Sizes live here only; theme/theme.toml holds colors and roles.
+    readonly property int barHeight: 36
+    readonly property int barPadding: 14
+    readonly property int barSpacing: 10
 }

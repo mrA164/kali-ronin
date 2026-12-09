@@ -56,7 +56,7 @@ ShellRoot {
                 left: true
                 right: true
             }
-            implicitHeight: 34
+            implicitHeight: Theme.barHeight
             color: "transparent"
             exclusiveZone: implicitHeight
 
@@ -66,8 +66,8 @@ ShellRoot {
 
                 Item {
                     anchors.fill: parent
-                    anchors.leftMargin: 10
-                    anchors.rightMargin: 10
+                    anchors.leftMargin: Theme.barPadding
+                    anchors.rightMargin: Theme.barPadding
 
                     WorkspaceDots {
                         anchors.left: parent.left
@@ -82,7 +82,7 @@ ShellRoot {
                     Row {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
-                        spacing: 12
+                        spacing: Theme.barSpacing
 
                         Volume { }
                         Brightness { }

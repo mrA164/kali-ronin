@@ -6,16 +6,14 @@ import Quickshell.Io
 // works with intel_backlight, amdgpu_bl0 and others. Re-reads when the file
 // changes (inotify), no polling. Shows nothing when there is no backlight
 // (e.g. a desktop or a VM).
-Text {
+StatusChip {
     id: root
     property string device: ""
     property real level: 0
 
     visible: device !== ""
-    text: "brt: " + Math.round(level * 100) + "%"
-    color: Theme.textPrimary
-    font.family: Theme.fontMono
-    font.pixelSize: Theme.fontSize
+    icon: "\u{F00DF}"
+    value: Math.round(level * 100) + "%"
 
     // Find the first backlight device.
     Process {

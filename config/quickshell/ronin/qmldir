@@ -21,3 +21,4 @@ WallpaperPicker 1.0 modules/WallpaperPicker.qml
 ControlCenter 1.0 modules/ControlCenter.qml
 NotificationHistory 1.0 modules/NotificationHistory.qml
 PentestStatus 1.0 modules/PentestStatus.qml
+StatusChip 1.0 modules/StatusChip.qml

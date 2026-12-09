@@ -2,12 +2,10 @@ import QtQuick
 import Quickshell.Bluetooth
 
 // Bluetooth power state from BlueZ events.
-Text {
+StatusChip {
     readonly property var adapter: Bluetooth.defaultAdapter
     readonly property bool powered: adapter ? adapter.enabled : false
 
-    text: powered ? "bt: on" : "bt: off"
-    color: powered ? Theme.textPrimary : Theme.textMuted
-    font.family: Theme.fontMono
-    font.pixelSize: Theme.fontSize
+    icon: powered ? "\u{F00AF}" : "\u{F00B2}"
+    tint: powered ? Theme.textPrimary : Theme.textMuted
 }

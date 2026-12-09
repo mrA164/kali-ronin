@@ -27,7 +27,9 @@ QtObject {
     readonly property color surfaceContainer: role("surface_container", "#1e1b1f")
 
     readonly property string fontUi: "system-ui"
-    readonly property string fontMono: "JetBrainsMono Nerd Font"
+    readonly property string fontMono: "JetBrains Mono"
+    // Status icons (Material Design Icons, package fonts-materialdesignicons-webfont).
+    readonly property string fontIcons: "Material Design Icons"
     readonly property int fontSize: 12
     readonly property int radius: 8
 

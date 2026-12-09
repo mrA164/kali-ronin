@@ -43,6 +43,12 @@ layout {
 
 prefer-no-csd
 
+// Qt apps use qt6ct (palette from ~/.config/qt6ct). Set here because the
+// session wrapper exports qt5ct before niri starts.
+environment {
+    QT_QPA_PLATFORMTHEME "qt6ct"
+}
+
 // The top bar is started by the shell, not by niri.
 // Starts the top bar (quickshell config in config/quickshell/ronin).
 spawn-at-startup "qs" "-c" "ronin"

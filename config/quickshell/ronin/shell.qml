@@ -33,6 +33,7 @@ ShellRoot {
 
     // Volume on-screen display.
     VolumeOsd { }
+    BrightnessOsd { }
 
     // Wallpaper picker (Mod+W).
     WallpaperPicker { id: wallpapers }

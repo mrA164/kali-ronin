@@ -61,3 +61,4 @@ dbus-user-session
 fonts-noto
 fonts-noto-color-emoji
 papirus-icon-theme
+brightnessctl

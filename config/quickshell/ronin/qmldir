@@ -16,6 +16,7 @@ Launcher 1.0 modules/Launcher.qml
 Lock 1.0 modules/Lock.qml
 PowerMenu 1.0 modules/PowerMenu.qml
 VolumeOsd 1.0 modules/VolumeOsd.qml
+BrightnessOsd 1.0 modules/BrightnessOsd.qml
 WallpaperPicker 1.0 modules/WallpaperPicker.qml
 ControlCenter 1.0 modules/ControlCenter.qml
 NotificationHistory 1.0 modules/NotificationHistory.qml

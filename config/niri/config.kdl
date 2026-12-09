@@ -57,6 +57,8 @@ binds {
     Mod+C { spawn "qs" "-c" "ronin" "ipc" "call" "center" "toggle"; }
     Mod+N { spawn "qs" "-c" "ronin" "ipc" "call" "history" "toggle"; }
     Mod+Shift+P { spawn "qs" "-c" "ronin" "ipc" "call" "pentest" "panic"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
     Mod+Left  { focus-column-left; }
     Mod+Right { focus-column-right; }
     Mod+Up    { focus-window-up; }
